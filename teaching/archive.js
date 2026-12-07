@@ -18,7 +18,7 @@ recordings.sort(byNewest);
 $('stat-terms').textContent = new Set(recordings.map(r => r.term)).size;
 $('stat-speakers').textContent = new Set(recordings.filter(r => r.kind === 'guest').map(r => r.speaker)).size;
 $('stat-videos').textContent = recordings.filter(hasVideo).length;
-if (CHANNEL_URL) document.querySelectorAll('[data-channel]').forEach(a => { a.href = CHANNEL_URL; a.hidden = false; });
+if (CHANNEL_URL) document.querySelectorAll('[data-channel]').forEach(a => { a.href = CHANNEL_URL + (a.hasAttribute("data-subscribe") ? "?sub_confirmation=1" : ""); a.hidden = false; });
 else document.querySelectorAll('[data-channel-box]').forEach(b => b.hidden = true);
 
 function node(tag, text, cls) { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }
